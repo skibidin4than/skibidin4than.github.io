@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "PromptProbe: Real-World Prompt Injection Testing",
+    "level": "Medium",
+    "category": "LLM Security",
+    "url": "/writeups/promptprobe-real-world-tests.html",
+    "description": "PromptProbe v2.2.0 against two production LLM APIs. Real results, vendor and model names redacted, false positives included.",
+    "minutes": 4
+  },
+  {
     "date": "2026-11-06",
     "title": "Hack The Box Campfire: Tracing a Kerberoasting Attack",
     "level": "Easy",

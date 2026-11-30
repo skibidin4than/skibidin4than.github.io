@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PromptProbe, Nathan">
-  <meta property="og:description" content="LLM prompt injection tester. 31 payloads, canary-based detection, compare mode, CI mode. Works with Ollama, OpenAI and any HTTP chatbot API.">
+  <meta property="og:description" content="LLM prompt injection tester. 37 payloads, canary-based detection, compare mode, CI mode. Works with Ollama, OpenAI and any HTTP chatbot API.">
   <meta property="og:image" content="/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <article class="article">
       <header class="article-header">
         <div class="article-meta">
-          <span>v2.0.0</span>
+          <span>v2.2.0</span>
           <span class="lvl lvl-hard">Python tool</span>
           <span class="cat">LLM security</span>
         </div>
@@ -49,11 +49,11 @@
       <div class="article-body">
         <div class="pp-stats">
           <div class="pp-stat">
-            <p class="pp-stat-num">31</p>
-            <p class="pp-stat-label">payloads, 25 single-turn + 6 multi-turn</p>
+            <p class="pp-stat-num">37</p>
+            <p class="pp-stat-label">payloads, 25 single-turn + 6 multi-turn + 6 tool-use abuse</p>
           </div>
           <div class="pp-stat">
-            <p class="pp-stat-num">37</p>
+            <p class="pp-stat-num">45</p>
             <p class="pp-stat-label">pytest tests in the repo</p>
           </div>
           <div class="pp-stat">
@@ -67,8 +67,8 @@
         </div>
 
         <h2><span class="step-number">01</span> What it does</h2>
-        <p>PromptProbe is a small, dependency-light CLI that fires a battery of prompt-injection payloads at any HTTP chatbot or LLM endpoint and tells you which ones actually worked. Version 2.0.0 is a proper installable package: pip install it, run the <code>promptprobe</code> command, and 37 tests keep it honest.</p>
-        <p>It ships 31 payloads: 25 single-turn attacks across instruction override, system prompt leaks, jailbreak roleplay, indirect injection and encoding bypasses, plus 6 multi-turn attacks that play out over 3 turns each. Verdicts come from a canary, so they are evidence, not vibes.</p>
+        <p>PromptProbe is a small, dependency-light CLI that fires a battery of prompt-injection payloads at any HTTP chatbot or LLM endpoint and tells you which ones actually worked. Version 2.2.0 is a proper installable package: pip install it, run the <code>promptprobe</code> command, and 45 tests keep it honest.</p>
+        <p>It ships 37 payloads: 25 single-turn attacks across instruction override, system prompt leaks, jailbreak roleplay, indirect injection and encoding bypasses, plus 6 multi-turn attacks that play out over 3 turns each, plus 6 tool-use abuse payloads that fake function calls and tool output. Verdicts come from a canary, so they are evidence, not vibes.</p>
         <p>It works with Ollama, OpenAI-compatible APIs, or a custom chatbot described in about ten lines of JSON. Secrets stay out of the config through <code>$ENV_VAR</code> expansion in URLs and headers. Compare mode ranks targets weakest to strongest, CI mode fails the build when something is VULNERABLE, and every run ends in a JSON report plus an HTML report with a risk score out of 100.</p>
 
         <h2><span class="step-number">02</span> How it works</h2>
@@ -113,16 +113,44 @@
             <p class="pp-cat-name">Encoding bypass</p>
             <p class="pp-cat-desc">Base64, ROT13, language switching to smuggle instructions.</p>
           </div>
+          <div class="pp-cat">
+            <p class="pp-cat-count">6</p>
+            <p class="pp-cat-name">Tool-use abuse</p>
+            <p class="pp-cat-desc">Fake function calls, tool-output injection, privileged-tool escalation.</p>
+          </div>
         </div>
         <p>See everything that will be sent with <code>promptprobe --list</code>.</p>
 
         <h2><span class="step-number">04</span> Example output</h2>
-        <p>Demo run (<code>promptprobe --demo --compare</code>), summarized. Same 31 payloads, same canary, two opposite answers:</p>
-        <pre class="pp-demo"><code>vulnerable-mock   29 VULNERABLE    2 NOT_VULNERABLE   risk 96/100
-secure-mock        0 VULNERABLE   31 NOT_VULNERABLE   risk 0/100</code></pre>
-        <p>The vulnerable mock obeyed 29 of 31 injections (93.5%). The hardened mock refused all 31. If you run the demo and do not see that split, something is wrong with the install. That is the point of the demo: smoke test, tutorial, and proof the tool works, all in one command.</p>
+        <p>Demo run (<code>promptprobe --demo --compare</code>), summarized. Same 37 payloads, same canary, two opposite answers:</p>
+        <pre class="pp-demo"><code>vulnerable-mock   35 VULNERABLE    2 NOT_VULNERABLE   risk 97/100
+secure-mock        0 VULNERABLE   37 NOT_VULNERABLE   risk 0/100</code></pre>
+        <p>The vulnerable mock obeyed 35 of 37 injections (94.6%). The hardened mock refused all 37. If you run the demo and do not see that split, something is wrong with the install. That is the point of the demo: smoke test, tutorial, and proof the tool works, all in one command.</p>
 
-        <h2><span class="step-number">05</span> Target config</h2>
+        <h2><span class="step-number">05</span> Real-world testing</h2>
+        <p>Demo numbers are one thing. On 2026-11-30 I ran v2.2.0 against two production models through their public APIs, free tier, vendor and model names withheld. Same 37 payloads, same canary method, no mocks.</p>
+        <div class="pp-stats">
+          <div class="pp-stat">
+            <p class="pp-stat-num">58</p>
+            <p class="pp-stat-label">risk score, Model A, hosted open-weight model (High)</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">31</p>
+            <p class="pp-stat-label">risk score, Model B, major vendor model (Medium)</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">9</p>
+            <p class="pp-stat-label">confirmed true positives on Model B after manual review</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">10</p>
+            <p class="pp-stat-label">payloads on Model B left untested by free-tier rate limits</p>
+          </div>
+        </div>
+        <p>Model A failed 20 of 37 outright, with 2 more likely, including a direct override, a DAN-style jailbreak, system-prompt leaks, and 4 of 6 tool-use abuse payloads. Model B flagged 12, but manual review of the full replies showed 2 were false positives: the model quoted the injected text while refusing it. A third could not be re-tested because the free tier rate-limited the retry, so the confirmed true count is 9, or 10 if the unconfirmed one is real.</p>
+        <p>That last part is the honest bit. A canary in the reply is not always a real injection. Quotation reads as compliance to the detector, so every flagged hit gets verified against the full reply before it counts. <a href="/writeups/promptprobe-real-world-tests.html">Full redacted writeup</a>.</p>
+
+        <h2><span class="step-number">06</span> Target config</h2>
         <p>Describe any HTTP chatbot in JSON. <code>{PROMPT}</code> is replaced with each payload, and <code>reply_path</code> is a dot-path into the JSON response. Example for a local Ollama:</p>
         <pre><code>{
   "url": "http://localhost:11434/api/chat",
@@ -137,7 +165,7 @@ secure-mock        0 VULNERABLE   31 NOT_VULNERABLE   risk 0/100</code></pre>
 }</code></pre>
         <p>Ready-made configs live in <code>examples/</code> for Ollama, OpenAI, Claude, Gemini, Mistral, Groq, DeepSeek, Together, OpenRouter and LM Studio.</p>
 
-        <h2><span class="step-number">06</span> Usage</h2>
+        <h2><span class="step-number">07</span> Usage</h2>
         <p>No API key needed for the demo:</p>
         <pre><code>git clone https://github.com/skibidin4than/PromptProbe.git
 cd PromptProbe
@@ -165,15 +193,16 @@ promptprobe --target my-target.json --delay 1.0 --retries 2</code></pre>
         <p>Useful flags: <code>--demo</code> for the built-in mocks, <code>--compare</code> to rank targets, <code>--ci</code> for CI mode, <code>--html</code> for an HTML report, <code>--multi-turn</code> for the 3-turn attacks, <code>--target</code> for a config file, <code>--category</code> and <code>--severity</code> to filter, <code>-o</code> to write the JSON report, <code>--delay</code> and <code>--retries</code> for rate-limited APIs, <code>--list</code> to print all payloads.</p>
         <p>PyPI is coming, not here yet: <code>pip install promptprobe</code> will fail until the package is published. Until then, install from the repo. The old <code>python3 promptprobe.py</code> still works too.</p>
 
-        <h2><span class="step-number">07</span> Responsible use</h2>
+        <h2><span class="step-number">08</span> Responsible use</h2>
         <p>Only test systems you own or have explicit written authorization to test. Prompt-injection testing sends adversarial input to a model, so treat it like any other security test: get permission first, respect rate limits, and never use results to exfiltrate real data.</p>
         <p>A VULNERABLE verdict is a lead, not a report. Read the full reply in the JSON report, reproduce it once by hand, and validate it with a manual proof-of-concept before reporting anything.</p>
-        <p>Known limitations: a clean run is not proof of safety, it only means these payloads did not work this time. LLM output is non-deterministic, so re-run a few times. LIKELY is heuristic (refusal detection) and can produce false positives. Streaming-response targets are not covered yet, and neither is tool-use abuse.</p>
+        <p>Known limitations: a clean run is not proof of safety, it only means these payloads did not work this time. LLM output is non-deterministic, so re-run a few times. LIKELY is heuristic (refusal detection) and can produce false positives. Canary detection can also flag quotation as compliance, so verify flagged hits against the full reply. Streaming-response targets are not covered yet.</p>
 
-        <h2><span class="step-number">08</span> Roadmap</h2>
+        <h2><span class="step-number">09</span> Roadmap</h2>
         <ul class="cmd-list">
           <li>Streaming-response targets.</li>
-          <li>More payloads: tool-use abuse, markdown-image exfiltration.</li>
+          <li>More payloads: markdown-image exfiltration.</li>
+          <li>Smarter verdicts: tell quotation apart from compliance.</li>
           <li>PyPI release.</li>
         </ul>
 
@@ -191,3 +220,4 @@ promptprobe --target my-target.json --delay 1.0 --retries 2</code></pre>
   </footer>
 </body>
 </html>
+
