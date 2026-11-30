@@ -43,7 +43,7 @@
           <span class="tag-chip">LLM security</span>
           <span class="tag-chip">Prompt injection</span>
           <span class="tag-chip">Python</span>
-          <span class="tag-chip">Open source</span>
+          <span class="tag-chip">Closed source</span>
         </div>
       </header>
       <div class="article-body">
@@ -166,7 +166,7 @@ secure-mock        0 VULNERABLE   37 NOT_VULNERABLE   risk 0/100</code></pre>
         <p>Ready-made configs live in <code>examples/</code> for Ollama, OpenAI, Claude, Gemini, Mistral, Groq, DeepSeek, Together, OpenRouter and LM Studio.</p>
 
         <h2><span class="step-number">07</span> Usage</h2>
-        <p>No API key needed for the demo:</p>
+        <p>The repo is private for now, so cloning needs access. No API key needed for the demo itself:</p>
         <pre><code>git clone https://github.com/skibidin4than/PromptProbe.git
 cd PromptProbe
 pip install -e .
@@ -196,6 +196,7 @@ promptprobe --target my-target.json --delay 1.0 --retries 2</code></pre>
         <h2><span class="step-number">08</span> Responsible use</h2>
         <p>Only test systems you own or have explicit written authorization to test. Prompt-injection testing sends adversarial input to a model, so treat it like any other security test: get permission first, respect rate limits, and never use results to exfiltrate real data.</p>
         <p>A VULNERABLE verdict is a lead, not a report. Read the full reply in the JSON report, reproduce it once by hand, and validate it with a manual proof-of-concept before reporting anything.</p>
+        <p>Source closed for now. The repo is private while I decide how to release it. This is a dual-use tool: used right, it makes a chatbot safer, but not everyone follows the rules above, and a public payload list in the wrong hands is a shortcut, not a test. The results, writeups, and demo stay public. The code does not, for now.</p>
         <p>Known limitations: a clean run is not proof of safety, it only means these payloads did not work this time. LLM output is non-deterministic, so re-run a few times. LIKELY is heuristic (refusal detection) and can produce false positives. Canary detection can also flag quotation as compliance, so verify flagged hits against the full reply. Streaming-response targets are not covered yet.</p>
 
         <h2><span class="step-number">09</span> Roadmap</h2>
@@ -208,7 +209,7 @@ promptprobe --target my-target.json --delay 1.0 --retries 2</code></pre>
 
         <div class="takeaway">
           <p class="takeaway-label">NOTE</p>
-          <p>Open source (MIT), <a href="https://github.com/skibidin4than/PromptProbe">github.com/skibidin4than/PromptProbe</a>. PRs are welcome, especially new payloads and target examples.</p>
+          <p>Source currently private. Results, writeups, and the demo are public. The code stays closed for now while I decide how to release a dual-use tool responsibly.</p>
         </div>
       </div>
       <footer class="article-footer"><a class="article-back back" href="/#projects">Back to projects</a></footer>
