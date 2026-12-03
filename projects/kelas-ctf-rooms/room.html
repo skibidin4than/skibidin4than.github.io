@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Detail room Kelas CTF — materi, kuis, dan lab flag.">
+<title>Room — Kelas CTF</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">KELAS CTF <b>ROOMS</b></a>
+  <nav class="nav">
+    <a href="index.html">Rooms</a>
+    <a href="paths.html">Learning Paths</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </nav>
+  <div class="auth-area" id="authArea"></div>
+</header>
+
+<div class="banner" id="setupBanner" style="max-width:1100px;margin:24px auto 0;padding-left:20px;padding-right:20px;"></div>
+<main class="container" id="roomMain">
+  <p class="empty">Memuat room…</p>
+</main>
+
+<footer class="footer">Kelas CTF Rooms v0.2 — belajar keamanan siber dengan cara yang benar. Hanya uji target yang ada di scope.</footer>
+
+<!-- Modal auth -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="authClose" aria-label="Tutup">×</button>
+    <h2 id="authTitle">Akun Kelas CTF</h2>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button">Masuk</button>
+      <button id="tabSignup" type="button">Daftar</button>
+    </div>
+    <form id="loginForm">
+      <label for="siEmail">Email</label>
+      <input type="email" id="siEmail" required autocomplete="email">
+      <label for="siPassword">Password</label>
+      <input type="password" id="siPassword" required autocomplete="current-password">
+      <button class="btn btn-primary" type="submit">Masuk</button>
+    </form>
+    <form id="signupForm" style="display:none">
+      <label for="suUsername">Username</label>
+      <input type="text" id="suUsername" required minlength="3" maxlength="30" autocomplete="username" placeholder="misal: nathan_ctf">
+      <label for="suEmail">Email</label>
+      <input type="email" id="suEmail" required autocomplete="email">
+      <label for="suPassword">Password</label>
+      <input type="password" id="suPassword" required minlength="6" autocomplete="new-password">
+      <button class="btn btn-primary" type="submit">Buat akun</button>
+    </form>
+    <p class="auth-msg" id="authMsg"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
