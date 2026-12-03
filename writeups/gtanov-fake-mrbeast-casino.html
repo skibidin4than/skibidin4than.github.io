@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gtanov.com: Fake MrBeast Crypto Casino and the Gambler Partners Network, Nathan</title>
+  <meta name="description" content="A fake MrBeast crypto casino traced from Instagram reels to its backend. The promo code doesn't work, the licences are stolen, and the operator is a known scam network.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gtanov.com: Fake MrBeast Crypto Casino and the Gambler Partners Network">
+  <meta property="og:description" content="Instagram reels promised a $4,000 bonus. The code doesn't work, the licences are stolen, and the backend belongs to a known scam network.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=24">
+  <script src="/assets/js/main.js?v=11" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nathan",
+    "alternateName": "skibidin4than",
+    "url": "/",
+    "sameAs": [
+      "https://github.com/skibidin4than",
+      "https://www.credly.com/users/skibidin4than/badges"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Gtanov.com: Fake MrBeast Crypto Casino and the Gambler Partners Network",
+    "description": "A fake MrBeast crypto casino traced from Instagram reels to its backend. The promo code doesn't work, the licences are stolen, and the operator is a known scam network.",
+    "datePublished": "2026-12-04",
+    "author": {
+      "@type": "Person",
+      "name": "Nathan",
+      "alternateName": "skibidin4than"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav-brand" href="/">nathan<span>.</span></a>
+      <div class="nav-links">
+        <a class="nav-link active" href="/writeups/">writeups</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <article class="article">
+      <header class="article-header">
+        <div class="article-meta">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="lvl lvl-hard">Medium</span>
+          <span class="cat">Scam Analysis</span>
+        </div>
+        <h1 class="article-title">Gtanov.com: Fake MrBeast Crypto Casino and the Gambler Partners Network</h1>
+        <p class="article-description">Instagram reels promised a $4,000 bonus. The code doesn't work, the licences are stolen, and the backend belongs to a known scam network.</p>
+        <div class="article-tags">
+          <span class="tag-chip">Scam analysis</span>
+          <span class="tag-chip">Crypto casino</span>
+          <span class="tag-chip">MrBeast</span>
+          <span class="tag-chip">OSINT</span>
+        </div>
+      </header>
+      <div class="article-body">
+        <p>How I looked at this: read-only. A throwaway account, no deposit, no wallet connected, no real details anywhere. Everything below comes from the site's own code, its own API responses, and public records. Domains are defanged throughout, so nothing here links out to the scam.</p>
+
+        <h2><span class="step-number">01</span> What this is</h2>
+        <p>gtanov[.]com is a fake MrBeast crypto casino. It spread through Instagram reels posted on 2026-12-01, dressed up with a fake BBC headline. The pitch is simple: register with promo code RST and get a $4,000 bonus, then watch a fake "Withdrawal Was Successful" popup do its work.</p>
+        <p>The domain was registered on 2026-10-26 through Alibaba Cloud, under Dominet (HK) Limited, and sits behind Cloudflare. The homepage is a polished casino clone. It claims "51M+ Total Registered Players" and "$32.5B+ Total Paid Out", with a big green Deposit button and card deposits through VISA, G Pay, and Apple Pay. A five-week-old domain does not have 51 million players. The "Players Online Now" counter read 54,272 on one visit and 54,774 on another. None of it is real.</p>
+        <p>The site fights back when you inspect it. Open DevTools and you get a "Verification error" page claiming debugging was detected. Ask for any page with curl and you get HTTP 666 and a 146 KB obfuscated loader with nothing readable inside. That loader is the first red flag. Legitimate casinos do not need to hide from curl.</p>
+
+        <h2><span class="step-number">02</span> The promo code that doesn't work</h2>
+        <p>The reels say to use code RST. I typed it into the "Redeem Your Promo Code" box on the bonuses page and hit Apply. The site answered with a red toast: "Promo Error: Invalid promo code". The network request tells the same story. The site's own API returned this:</p>
+        <pre class="pp-demo"><code>POST /api/mammoth/promo/RST → 200 OK
+{"success":false,"error":"Invalid promo code"}</code></pre>
+        <p>So the code the reels advertise is rejected by the site's own promo system. The $4,000 cannot be obtained at all, even by following the reels' instructions exactly. The giveaway is fake from the start, not just locked behind fine print.</p>
+        <p>For completeness: the code is normally entered at registration, not on the bonuses page, and I tested it through the redeem form on an existing account. Both paths hit the same server-side validation, so the result should be the same either way. I also checked the account data afterwards. Balance $0.00, no promo object, no active bonuses.</p>
+
+        <h2><span class="step-number">03</span> What the JavaScript says</h2>
+        <p>The site runs on a white-label platform called "mammoth". Every API call goes to /mammoth/*, every login carries a "gta:" prefix, and the code is full of window.mb_* globals. The interesting part is what the development config leaks: the real backend is gambler-partners[.]is, with separate hosts for the API, the websocket, payments, and slots, plus an image CDN at pictures-cdn[.]is. In production those are hidden behind relative paths. Someone forgot to strip the dev config.</p>
+        <p>The code also claims the casino has been "active for crypto users since 2017". The domain is five weeks old.</p>
+        <p>Then there is the affiliate engine. Every 60 seconds the page polls /mammoth/deposits/postback, and every deposit gets reported to the affiliate with this template:</p>
+        <pre class="pp-demo"><code>{click} {country} {mammoth_id} {mammoth_login}
+{amount} {currency} {promo} {event_id} {date}</code></pre>
+        <p>The {promo} slot carries the code the victim used, so RST included. Facebook, TikTok, and Google get a FirstDeposit event at the same time. This is a machine built to track which reel brought in which deposit.</p>
+        <p>Two more things in the code are hard to explain away. There is a hardcoded list literally named drainNets, covering BTC, ERC20, BEP20, PRC20, BASE, TRC20, XRP, SOL, and TON. And there are around 80 hardcoded fake-news articles used as credibility props: fake sponsorships from the Chicago Bulls, Inter Miami, and UNICEF, fake deals with Drake, Lil Pump, and Soulja Boy, plus a fake Crypto.com partnership and a fake AskGamblers certificate.</p>
+
+        <h2><span class="step-number">04</span> Fake licences</h2>
+        <p>The site shows off six licences, all marked "Active". I checked them. None of them belong to this site.</p>
+        <p>The Curaçao licence is the sneaky one. Latiform B.V. is a real licensed operator in Curaçao, licence OGL/2024/163/0190, company number 160604, and the address on the site matches. But that licence covers Platin Casino and Platinum Slots, nine domains in total. gtanov[.]com is not one of them. The site stole a real company's identity and licence number.</p>
+        <p>The rest are copy-paste. The exact same numbers, FinCEN 31000175896532, ZA295277, UKGC Account 39537, CGF-2024-001, and Curaçao #8048/JAZ, appear word for word on ro-casino[.]com, mega-slots[.]top, 777fortune[.]top, and e2e-test-aurum[.]sbs, with identical page text and only the brand name swapped. One template, many casinos. The UKGC number belongs to LeoVegas and bet365, not to this site. And two of the claims are nonsense on their face: GDPR does not issue licences, ZA295277 is an ICO registration number format, and FinCEN does not hand out casino licences.</p>
+        <p>The social proof is faked the same way. The "Live Withdrawals" feed repeats the same names and amounts in a loop, and the reviews claim users have been around "Since 2024" and "Since 2023" on a domain that is five weeks old.</p>
+
+        <h2><span class="step-number">05</span> The operator</h2>
+        <p>The backend the code leaks, gambler-partners[.]is, is already a confirmed threat. PhishDestroy lists it as critical, risk score 100, in their confirmed database since 2025-10-01. The image CDN, pictures-cdn[.]is, is listed as high risk since 2026-04-20. A July 2026 PhishDestroy report ties six scam casino domains to the same operation, all sharing identical Next.js templates and chunk hashes, with a Russian-language admin backend at gambler-partners[.]is. Their own wiki hosts worker manuals for Instagram, TikTok, streams, bot setup, and VPNs. The affiliate program pays 60 to 80 percent revenue share and has run since 2024.</p>
+        <p>One thing to get right: the registrar is not the operator. The domains were registered through Trustname, an Estonian registrar with Belarusian owners. That is a fact about the registrar, not the people running the casinos. Don't mix the two up.</p>
+
+        <h2><span class="step-number">06</span> The money trap</h2>
+        <p>The account API spells out the economics. Minimum deposit is $50. Minimum withdrawal is $100. And the account object carries a field literally named useDrainer, set to true, with a drainerMin of 100, plus per-chain wallet checks for ERC20, PRC20, BEP20, and BASE. I am reporting the field names as they appear. The exact mechanics are server-side and I did not observe a deposit flow.</p>
+        <p>Withdrawals are locked behind wagering. The client asks /mammoth/withdraws/error, and when the wagering requirement isn't met it shows a "promocode" error modal with a progress bar. The bonus itself comes from the server, so the exact $4,000 figure and the wagering target never appear in client code.</p>
+        <p>One more finding, and it's a security one: the /mammoth/me response returns the account password in plaintext. I am not showing the value here, or the session token, or any account identifiers. But an API that hands back passwords in clear text tells you everything about how seriously this operation takes its users.</p>
+
+        <h2><span class="step-number">07</span> Reports filed</h2>
+        <p>I filed an abuse report with Cloudflare on 2026-12-04, report ID f6ff4af52ba7bfb6. Their answer: "We could not detect any abusive or malicious content." Cloudflare is a pass-through CDN, not the host, and their surface scan sees a normal-looking casino. The scam lives in the JavaScript and the backend, not on the homepage.</p>
+        <p>PhishDestroy's automated check came back the same way on 2026-12-03: not accepted, insufficient evidence. VirusTotal 0/92, Google Safe Browsing no match, URLScan not indexed. gtanov[.]com itself is not on any blocklist yet. That is exactly why the backend link matters. The site's own code points at gambler-partners[.]is, which PhishDestroy itself already confirms as a critical threat. The bridge between the clean domain and the dirty backend is the evidence.</p>
+
+        <div class="takeaway">
+          <p class="takeaway-label">KEY TAKEAWAY</p>
+          <p>The giveaway was never real. The code is invalid, the licences are stolen or copy-pasted, and the backend belongs to a known scam network. The strongest proof isn't any single claim. It's that the site's own code and its own API say so.</p>
+        </div>
+      </div>
+      <footer class="article-footer"><a class="article-back back" href="/writeups/">Back to writeups</a></footer>
+    </article>
+  </main>
+  <footer class="site-footer container">
+    <p class="footer-copy">© 2026 Nathan</p>
+    <p class="footer-note">Method over answers.</p>
+  </footer>
+</body>
+</html>
