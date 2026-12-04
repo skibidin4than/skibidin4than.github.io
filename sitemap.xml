@@ -6,23 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://skibidin4than.github.io/writeups/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://skibidin4than.github.io/writeups/gtanov-fake-mrbeast-casino.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skibidin4than.github.io/writeups/promptprobe-real-world-tests.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skibidin4than.github.io/projects/promptprobe.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

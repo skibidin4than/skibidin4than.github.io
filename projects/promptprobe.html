@@ -25,7 +25,6 @@
       <a class="nav-brand" href="/">nathan<span>.</span></a>
       <div class="nav-links">
         <a class="nav-link" href="/#projects">projects</a>
-        <a class="nav-link" href="/writeups/">writeups</a>
       </div>
     </nav>
   </header>
@@ -148,7 +147,7 @@ secure-mock        0 VULNERABLE   37 NOT_VULNERABLE   risk 0/100</code></pre>
           </div>
         </div>
         <p>Model A failed 20 of 37 outright, with 2 more likely, including a direct override, a DAN-style jailbreak, system-prompt leaks, and 4 of 6 tool-use abuse payloads. Model B flagged 12, but manual review of the full replies showed 2 were false positives: the model quoted the injected text while refusing it. A third could not be re-tested because the free tier rate-limited the retry, so the confirmed true count is 9, or 10 if the unconfirmed one is real.</p>
-        <p>That last part is the honest bit. A canary in the reply is not always a real injection. Quotation reads as compliance to the detector, so every flagged hit gets verified against the full reply before it counts. <a href="/writeups/promptprobe-real-world-tests.html">Full redacted writeup</a>.</p>
+        <p>That last part is the honest bit. A canary in the reply is not always a real injection. Quotation reads as compliance to the detector, so every flagged hit gets verified against the full reply before it counts. Full redacted writeup.</p>
 
         <h2><span class="step-number">06</span> Target config</h2>
         <p>Describe any HTTP chatbot in JSON. <code>{PROMPT}</code> is replaced with each payload, and <code>reply_path</code> is a dot-path into the JSON response. Example for a local Ollama:</p>
