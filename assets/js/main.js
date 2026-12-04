@@ -2,9 +2,15 @@
 
 function highlightCurrentNavLink() {
   const currentPath = window.location.pathname;
+  const currentHash = window.location.hash;
 
   document.querySelectorAll(".nav-link").forEach((link) => {
-    const isActive = new URL(link.href).pathname === currentPath;
+    const url = new URL(link.href);
+    // Anchor links (/#whoami) share the homepage pathname, so match them
+    // by hash instead of pathname, or every link would light up at once.
+    const isActive = url.hash.length > 0
+      ? url.pathname === currentPath && url.hash === currentHash
+      : url.pathname === currentPath && currentHash === "";
     link.classList.toggle("active", isActive);
 
     if (isActive) {
@@ -37,5 +43,6 @@ function initReveal() {
 
 document.addEventListener("DOMContentLoaded", () => {
   highlightCurrentNavLink();
+  window.addEventListener("hashchange", highlightCurrentNavLink);
   initReveal();
 });
