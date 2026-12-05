@@ -1110,3 +1110,117 @@ button:focus-visible {
   font-size: 11px;
   line-height: 1.5;
 }
+
+/* Starlight Diary: timeline and team credits */
+.timeline {
+  display: grid;
+  gap: 22px;
+  margin: 18px 0 6px;
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.timeline-entry { position: relative; }
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline-now::before {
+  left: -28px;
+  width: 11px;
+  height: 11px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.article-body .timeline-when {
+  margin: 0 0 2px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.article-body .timeline-what {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.article-body .timeline-desc {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+}
+.timeline-desc strong { color: var(--text); }
+.article-body .timeline-tags { margin-top: 10px; }
+.article-body .credit-label { margin: 22px 0 8px; }
+.article-body .credit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.article-body .credit-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.5;
+}
+.article-body .credit-funded { border-color: var(--accent); }
+.credit-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.credit-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.article-body .credit-testers {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.credit-testers strong { color: var(--text); }
+@media (max-width: 520px) {
+  .article-body .credit-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Homepage: setup strip at the very bottom */
+.setup-strip {
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line);
+}
+.setup-line {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+.setup-label {
+  margin-right: 10px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.setup-os {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
