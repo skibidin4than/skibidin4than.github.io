@@ -19,24 +19,4 @@ html{scroll-behavior:smooth}body{background:#090914;color:var(--text)}
 @media(max-width:760px){.container{width:min(100% - 32px,var(--measure))}.hero-japan{min-height:760px}.hero-art{background-position:55% center}.hero-inner{padding-top:145px}.hero-profile{padding:16px;gap:14px}.avatar,.avatar-hero{width:76px;height:76px;flex-basis:76px}.profile-names h1{font-size:38px}.section{grid-template-columns:1fr;gap:16px;padding:38px 0}}
 @media(max-width:480px){.hero-japan{min-height:790px}.hero-art{background-position:57% center}.hero-inner{padding-top:125px}.hero-profile{padding:13px}.avatar,.avatar-hero{width:64px;height:64px;flex-basis:64px}.profile-names h1{font-size:31px}.hero-bottom-line{font-size:8px}.achievement-grid{grid-template-columns:1fr}}
 
-/* Light theme: this file hardcodes the dark palette, so light mode needs
-   explicit counter-rules. html[data-theme="light"] outranks the rules above. */
-html[data-theme="light"] body{background:var(--bg)}
-html[data-theme="light"] .hero-profile{background:rgba(255,255,255,.78);border-color:rgba(49,38,49,.16)}
-html[data-theme="light"] .hero-kicker{color:#b64e69}
-html[data-theme="light"] .profile-username{color:var(--muted)}
-html[data-theme="light"] .senna-quote{background:rgba(255,255,255,.75);color:var(--text)}
-html[data-theme="light"] .senna-quote cite{color:var(--muted)}
-html[data-theme="light"] .profile-activity-title{color:var(--text)}
-html[data-theme="light"] .profile-activity-sub{color:var(--muted)}
-html[data-theme="light"] .profile-activity-label{color:#466bb7}
-html[data-theme="light"] .activity-meta{color:#5a6b8c}
-html[data-theme="light"] .map-coordinate{color:#5a6b8c}
-html[data-theme="light"] .hero-link{background:rgba(255,255,255,.8);border-color:rgba(49,38,49,.16);color:var(--text)}
-html[data-theme="light"] .hero-link-cta{background:#b64e69;border-color:#b64e69;color:#fff}
-html[data-theme="light"] .hero-bottom-line{color:var(--muted);text-shadow:none}
-html[data-theme="light"] .section-eyebrow,html[data-theme="light"] .journey-year,html[data-theme="light"] .journey-mark,html[data-theme="light"] .project-number,html[data-theme="light"] .achievement-index,html[data-theme="light"] .cert-code{color:#b64e69}
-html[data-theme="light"] .journey-card,html[data-theme="light"] .achievement-card,html[data-theme="light"] .project{background:rgba(255,255,255,.68)}
-html[data-theme="light"] .community-panel{background:var(--surface);border-color:var(--line)}
-html[data-theme="light"] .setup-strip{background:transparent}
 .setup-strip{padding:30px 24px}

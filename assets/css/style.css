@@ -1259,18 +1259,6 @@ body { background: var(--bg); color: var(--text); font-size: 15px; line-height: 
 .nav-links { flex: 1; justify-content: flex-end; gap: clamp(0px, 1.1vw, 16px); }
 .nav-link { padding: 23px 8px 20px; font-size: 13px; letter-spacing: .01em; }
 .nav-link.active { box-shadow: inset 0 -2px 0 var(--accent-2); }
-.theme-toggle { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
-.theme-toggle:hover { border-color: var(--accent); background: var(--surface-2); transform: rotate(-10deg); }
-.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.theme-icon-moon { display: none; }
-html[data-theme="light"] { color-scheme: light; --bg:#f4f0eb; --surface:#fffdfa; --surface-2:#ece5e0; --line:rgba(49,38,49,.14); --line-strong:rgba(49,38,49,.24); --text:#241e29; --muted:#655c68; --faint:#89808a; --accent:#466bb7; --accent-2:#b64e69; --live:#287e63; }
-html[data-theme="light"] .site-header { background: rgba(247, 243, 239, .86); }
-html[data-theme="light"] .theme-icon-sun { display:none; }
-html[data-theme="light"] .theme-icon-moon { display:block; }
-html[data-theme="light"] .profile-activity { background: rgba(255,255,255,.76); }
-html[data-theme="light"] .project, html[data-theme="light"] .achievement-card, html[data-theme="light"] .journey-card { background: rgba(255,255,255,.68); }
-html[data-theme="light"] .hero-japan::after { background: linear-gradient(180deg, rgba(12,10,17,.04) 0%, rgba(12,10,17,.18) 30%, var(--bg) 94%); }
-html[data-theme="light"] .hero-art-shade { background: linear-gradient(180deg, rgba(11,10,16,.04), rgba(11,10,16,.35) 50%, rgba(11,10,16,.94)); }
 
 .hero-japan { position: relative; min-height: 790px; padding: 0 0 30px; overflow: hidden; border-bottom: 1px solid var(--line); text-align: left; isolation: isolate; }
 .hero-japan::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(8,7,14,.05) 0%, rgba(8,7,14,.15) 28%, rgba(8,7,14,.82) 62%, var(--bg) 94%); }
@@ -1402,7 +1390,6 @@ html[data-theme="light"] .hero-art-shade { background: linear-gradient(180deg, r
   .nav-brand { font-size:20px; }
   .nav-links { gap:0; }
   .nav-link { padding:20px 8px 17px; font-size:11px; }
-  .theme-toggle { width:33px; height:33px; flex-basis:33px; }
   .hero-japan { min-height:760px; }
   .hero-art { height:470px; min-height:0; }
   .hero-inner { padding-top:285px; }

@@ -48,26 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Theme switcher: defaults to the Japanese night palette and remembers the choice.
-(() => {
-  const root = document.documentElement;
-  const button = document.querySelector(".theme-toggle");
-  if (!button) return;
-  let saved = null;
-  try { saved = localStorage.getItem("nathan-theme"); } catch (_) {}
-  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
-  const update = () => {
-    const light = root.dataset.theme === "light";
-    button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
-    button.setAttribute("aria-pressed", String(light));
-  };
-  update();
-  button.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    try { localStorage.setItem("nathan-theme", root.dataset.theme); } catch (_) {}
-    update();
-  });
-})();
+
 
 // Keep the active section visible in the navigation while scrolling.
 (() => {
