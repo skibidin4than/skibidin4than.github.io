@@ -1473,9 +1473,3 @@ body:not(.home) main.container { padding-top:34px; padding-bottom:56px; }
   .article-body h2 { font-size:19px; }
 }
 
-/* Mobile nav: brand on its own row, links spread below so nothing is cut off */
-@media (max-width: 560px) {
-  .nav { height: auto; flex-wrap: wrap; padding-block: 10px 6px; row-gap: 0; }
-  .nav-links { flex-basis: 100%; justify-content: space-between; overflow: visible; }
-  .nav-link { padding: 6px 2px; font-size: 12px; }
-}
