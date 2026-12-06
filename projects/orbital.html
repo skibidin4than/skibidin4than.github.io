@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital, Nathan</title>
+  <meta name="description" content="2D physics engine from scratch, zero dependencies, tested with CI.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Orbital, Nathan">
+  <meta property="og:description" content="2D physics engine from scratch, zero dependencies, tested with CI.">
+  <meta property="og:image" content="/assets/img/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/assets/css/style.css?v=32">
+  <script src="/assets/js/main.js?v=14" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav-brand" href="/">nathan<span>.</span></a>
+      <div class="nav-links"><a class="nav-link" href="/#projects">projects</a><a class="nav-link" href="/#whoami">whoami</a></div>
+    </nav>
+  </header>
+  <main class="container">
+    <article class="article">
+      <header class="article-header">
+        <div class="article-meta">
+          <span>v1.0.0</span>
+          <span class="lvl lvl-hard">JavaScript</span>
+          <span class="cat">Physics engine</span>
+        </div>
+        <h1 class="article-title">Orbital</h1>
+        <p class="article-description">2D physics engine from scratch, zero dependencies, tested with CI.</p>
+        <div class="article-tags">
+          <span class="tag-chip">Physics</span>
+          <span class="tag-chip">Rigid body</span>
+          <span class="tag-chip">N-body gravity</span>
+          <span class="tag-chip">JavaScript</span>
+          <span class="tag-chip">Private</span>
+        </div>
+      </header>
+      <div class="article-body">
+        <div class="pp-stats">
+          <div class="pp-stat">
+            <p class="pp-stat-num">2</p>
+            <p class="pp-stat-label">engines, rigid body and orbital</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">0</p>
+            <p class="pp-stat-label">dependencies, no build step</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">240 Hz</p>
+            <p class="pp-stat-label">fixed timestep for both engines</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">3</p>
+            <p class="pp-stat-label">integrators, Euler, Verlet and RK4</p>
+          </div>
+        </div>
+
+        <h2><span class="step-number">01</span> What it does</h2>
+        <p>Orbital is two physics engines written from scratch in plain JavaScript. No Box2D. No Matter.js. No dependencies and no build step.</p>
+        <p>I wanted to know how physics engines actually work, so I stopped using one and wrote my own. One engine handles rigid bodies in a box. The other handles gravity between many bodies. They share a fixed timestep, so a pyramid settles the same way every time.</p>
+        <p>The engines never touch the DOM. The simulation code and the app code are kept apart, so either engine can be dropped into another project as a plain module.</p>
+
+        <h2><span class="step-number">02</span> Rigid body mode</h2>
+        <p>Rigid body mode is a box full of stuff you can throw around. There are crates, orbs, triangles, pentagons and hexagons. Stack them, knock a pyramid over, or grab a shape with the mouse or a finger and fling it across the box.</p>
+        <p>Gravity can be cranked up to Jupiter, or switched to zero gravity to watch everything float. Material controls change bounciness and friction, so the same pile of shapes behaves very differently depending on the settings.</p>
+        <ul class="cmd-list">
+          <li><code>Space</code>, pause the simulation.</li>
+          <li><code>S</code>, slow motion.</li>
+          <li><code>N</code>, step one frame at a time.</li>
+        </ul>
+
+        <h2><span class="step-number">03</span> Orbital mode</h2>
+        <p>Orbital mode is a tiny solar system sandbox. Launch planets and watch them fall toward each other, collide and merge into bigger bodies.</p>
+        <p>The interesting part is the integrator switch. Euler, Verlet and RK4 all run the same scene, and they do not age equally. A live energy graph makes the difference visible, because Euler slowly gains energy it should not have. Verlet and RK4 hold the orbit together for much longer.</p>
+        <p>There is also a figure 8 preset, where three stars chase each other in a loop. It is a known stable solution to the three body problem, and it is weirdly satisfying to watch.</p>
+
+        <h2><span class="step-number">04</span> Under the hood</h2>
+        <p>Rigid body collisions use SAT, the Separating Axis Theorem, to test whether two shapes overlap and to find the smallest push that separates them. The solver uses sequential impulses with warm starting, plus friction and restitution, so stacks stay stable instead of jittering apart.</p>
+        <p>A spatial hash handles the broad phase. Shapes only get tested against nearby shapes, never against everything in the box. That is what keeps the scene fast when the box fills up.</p>
+        <p>On the orbital side, bodies merge on contact. Once there are lots of bodies, gravity switches to Barnes-Hut, which groups distant bodies together instead of checking every pair. The result is close to brute force, and much cheaper.</p>
+        <p>Both engines step at a fixed 240 Hz. The frame rate can wobble, the physics does not. The same drop produces the same landing, every run.</p>
+
+        <h2><span class="step-number">05</span> Tests</h2>
+        <p>There are two test files, one for each engine, and they run in CI. They check behaviour, not just that the code runs.</p>
+        <ul class="cmd-list">
+          <li>Boxes dropped in a stack come to rest instead of exploding.</li>
+          <li>Fast objects do not tunnel through the floor.</li>
+          <li>Barnes-Hut gravity agrees with brute force gravity.</li>
+          <li>The rigid body solver keeps a pyramid standing.</li>
+        </ul>
+        <p>Running them locally is one command, <code>npm test</code>, on Node 18 or newer. There is nothing to install first, because there are no dependencies to install.</p>
+
+        <h2><span class="step-number">06</span> Status</h2>
+        <p>The code is compact. I went for short and fast over pretty, so some of it reads like a puzzle. This is a learning project, not a replacement for a real engine.</p>
+        <p>The repository stays private for now. This page is the explanation, there is no download and no repository link.</p>
+
+        <div class="takeaway">
+          <p class="takeaway-label">NOTE</p>
+          <p>Orbital exists because using a physics engine and understanding one are different skills. Building the solver by hand is where the understanding came from.</p>
+        </div>
+      </div>
+      <footer class="article-footer"><a class="article-back back" href="/#projects">Back to projects</a></footer>
+    </article>
+  </main>
+  <footer class="site-footer container">
+    <p class="footer-copy">© 2026 Nathan</p>
+    <p class="footer-note">Method over answers.</p>
+  </footer>
+</body>
+</html>

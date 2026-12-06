@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veyl, Nathan</title>
+  <meta name="description" content="Discord bot that auto-deletes phishing and spam messages, timeouts the sender, and reports to mods. Kick and ban stay with the server owner.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Veyl, Nathan">
+  <meta property="og:description" content="Discord bot that auto-deletes phishing and spam messages, timeouts the sender, and reports to mods. Kick and ban stay with the server owner.">
+  <meta property="og:image" content="/assets/img/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/assets/css/style.css?v=32">
+  <script src="/assets/js/main.js?v=14" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav-brand" href="/">nathan<span>.</span></a>
+      <div class="nav-links"><a class="nav-link" href="/#projects">projects</a><a class="nav-link" href="/#whoami">whoami</a></div>
+    </nav>
+  </header>
+  <main class="container">
+    <article class="article">
+      <header class="article-header">
+        <div class="article-meta">
+          <span>v0.3.0</span>
+          <span class="lvl lvl-hard">Discord bot</span>
+          <span class="cat">Community</span>
+        </div>
+        <h1 class="article-title">Veyl</h1>
+        <p class="article-description">Discord bot that auto-deletes phishing and spam messages, timeouts the sender, and reports to mods. Kick and ban stay with the server owner.</p>
+        <div class="article-tags">
+          <span class="tag-chip">Anti-phishing</span>
+          <span class="tag-chip">Anti-spam</span>
+          <span class="tag-chip">Discord</span>
+          <span class="tag-chip">JavaScript</span>
+          <span class="tag-chip">In progress</span>
+        </div>
+      </header>
+      <div class="article-body">
+        <div class="pp-stats">
+          <div class="pp-stat">
+            <p class="pp-stat-num">50+</p>
+            <p class="pp-stat-label">link score, delete and timeout</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">20 to 49</p>
+            <p class="pp-stat-label">suspicious score, report only</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">24</p>
+            <p class="pp-stat-label">slash commands for moderators</p>
+          </div>
+          <div class="pp-stat">
+            <p class="pp-stat-num">0</p>
+            <p class="pp-stat-label">kicks or bans by the bot, ever</p>
+          </div>
+        </div>
+
+        <h2><span class="step-number">01</span> What it does</h2>
+        <p>Veyl protects a Discord server from phishing and spam. It deletes messages that contain phishing links, times out the sender, and reports what happened to a mod log channel.</p>
+        <p>Suspicious links are not deleted. They are only reported, so moderators can judge them. That split is deliberate. A bot should act fast on the obvious cases and stay out of the way on the borderline ones.</p>
+        <p>Kick and ban are not the bot's job. They stay with the server owner, always.</p>
+
+        <h2><span class="step-number">02</span> How link scoring works</h2>
+        <p>Link checking reuses the TypoShield detector. Every link gets a score built from several signals, and no single signal decides on its own.</p>
+        <ul class="cmd-list">
+          <li><code>homoglyphs</code>, lookalike characters are normalized before anything is compared.</li>
+          <li><code>distance</code>, Levenshtein distance against official domains catches typosquats.</li>
+          <li><code>brand placement</code>, a brand name hiding in a subdomain or path scores points.</li>
+          <li><code>ip hosts</code>, a raw IP address instead of a domain scores points.</li>
+          <li><code>punycode</code>, encoded international domains get checked, not trusted.</li>
+          <li><code>tld</code>, suspicious top level domains score points.</li>
+          <li><code>lure words</code>, free, nitro, claim and similar bait words score points.</li>
+        </ul>
+        <p>A link scoring 50 or more is treated as phishing. The message is deleted, the sender is timed out, and a report goes to the mod log. A link scoring 20 to 49 only gets reported. Whitelisted domains and their subdomains are never scored, and whitelisted channels skip link scanning while spam rules still apply there.</p>
+
+        <h2><span class="step-number">03</span> Spam, strikes and timeouts</h2>
+        <p>Spam counts as 6 or more messages in 5 seconds, or the same message 4 or more times in 10 seconds. A message that mentions everyone, here, or 5 or more users and roles combined counts as spam too. The latest message is deleted, the sender is timed out, and a report is sent.</p>
+        <p>Every phishing or spam action adds one strike in that server. Strikes expire after 24 hours without a new offense. The first strike uses the base timeout, 10 minutes by default. The second strike is 60 minutes. The third and later strikes are 24 hours. Suspicious link reports add no strike, because no action was taken.</p>
+        <p>After a delete and timeout, Veyl sends the offender a DM explaining what was deleted, why, and how long the timeout is. It also says kick and ban decisions belong to the server owner, not the bot. If DMs are closed, the DM is skipped and the bot carries on.</p>
+        <p>Veyl ignores bots, direct messages, and members with Manage Messages or Administrator permission. If a delete or timeout fails, for example because the bot lacks permission, the error is logged and the bot keeps running.</p>
+
+        <h2><span class="step-number">04</span> Moderation systems</h2>
+        <p>Veyl grew past link checking. It now carries the everyday moderation systems a small server needs, all configured per server.</p>
+        <ul class="cmd-list">
+          <li><code>warns</code>, moderators warn with a reason, the member gets a DM, and the third warn means a 24 hour timeout.</li>
+          <li><code>word filter</code>, banned words are matched whole word only, so banning one word does not flag longer words that contain it.</li>
+          <li><code>new member block</code>, members who just joined cannot post links for a set waiting period, 60 minutes by default.</li>
+          <li><code>verification gate</code>, new members get an Unverified role and cannot chat outside the verify channel until they click Verify.</li>
+          <li><code>anti-raid</code>, 5 or more joins within 10 seconds turns on 10 second slowmode everywhere, then turns itself off after 10 minutes.</li>
+          <li><code>welcome and autorole</code>, a welcome channel with a custom message, and a role given on join or on verify.</li>
+          <li><code>tickets</code>, a button opens a private ticket channel that only the opener, moderators and Veyl can see.</li>
+          <li><code>audit log</code>, joins, leaves, deleted and edited messages, and member updates are logged to the mod channel.</li>
+        </ul>
+
+        <h2><span class="step-number">05</span> Commands</h2>
+        <p>All commands need the Manage Messages permission and reply privately, so moderation settings never clutter a public channel. Settings are stored per server and override the defaults for that server.</p>
+        <ul class="cmd-list">
+          <li><code>/veyl config</code>, set the mod log channel, base timeout and new member link block.</li>
+          <li><code>/veyl whitelist</code>, add, remove and list whitelisted domains.</li>
+          <li><code>/veyl warn</code>, add, list and clear member warns.</li>
+          <li><code>/veyl filter</code>, add, remove and list banned words.</li>
+          <li><code>/veyl verify</code>, set up or turn off the verification gate.</li>
+          <li><code>/veyl raid</code>, turn raid mode on or off, or check its status.</li>
+          <li><code>/veyl welcome</code> and <code>/veyl autorole</code>, set up greetings and the new member role.</li>
+          <li><code>/veyl ticket</code>, set up or turn off the ticket system.</li>
+          <li><code>/veyl status</code>, show the server settings and session stats.</li>
+        </ul>
+
+        <h2><span class="step-number">06</span> Tests and status</h2>
+        <p>Veyl is built on discord.js and runs on Node 18 or newer. There are three test files, covering the detector, moderation behaviour and the extra features. The detector tests matter most, because a false positive deletes a real member's message.</p>
+        <p>Version 0.3.0 added the warn system, word filter, new member link block, verification gate and anti-raid mode. The bot is still in progress and the repository is private. There is no public invite link.</p>
+
+        <div class="takeaway">
+          <p class="takeaway-label">NOTE</p>
+          <p>Veyl acts on the obvious, reports the borderline, and never kicks or bans. The final call stays with a human.</p>
+        </div>
+      </div>
+      <footer class="article-footer"><a class="article-back back" href="/#projects">Back to projects</a></footer>
+    </article>
+  </main>
+  <footer class="site-footer container">
+    <p class="footer-copy">© 2026 Nathan</p>
+    <p class="footer-note">Method over answers.</p>
+  </footer>
+</body>
+</html>

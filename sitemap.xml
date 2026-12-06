@@ -6,12 +6,22 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://skibidin4than.github.io/projects/orbital.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://skibidin4than.github.io/projects/promptprobe.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://skibidin4than.github.io/projects/starlight-diary.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skibidin4than.github.io/projects/veyl.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
