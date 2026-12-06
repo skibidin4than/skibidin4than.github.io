@@ -34,8 +34,9 @@ html[data-theme="light"] .activity-meta{color:#5a6b8c}
 html[data-theme="light"] .map-coordinate{color:#5a6b8c}
 html[data-theme="light"] .hero-link{background:rgba(255,255,255,.8);border-color:rgba(49,38,49,.16);color:var(--text)}
 html[data-theme="light"] .hero-link-cta{background:#b64e69;border-color:#b64e69;color:#fff}
-html[data-theme="light"] .hero-bottom-line{color:var(--faint);text-shadow:none}
+html[data-theme="light"] .hero-bottom-line{color:var(--muted);text-shadow:none}
 html[data-theme="light"] .section-eyebrow,html[data-theme="light"] .journey-year,html[data-theme="light"] .journey-mark,html[data-theme="light"] .project-number,html[data-theme="light"] .achievement-index,html[data-theme="light"] .cert-code{color:#b64e69}
 html[data-theme="light"] .journey-card,html[data-theme="light"] .achievement-card,html[data-theme="light"] .project{background:rgba(255,255,255,.68)}
 html[data-theme="light"] .community-panel{background:var(--surface);border-color:var(--line)}
 html[data-theme="light"] .setup-strip{background:transparent}
+.setup-strip{padding:30px 24px}
