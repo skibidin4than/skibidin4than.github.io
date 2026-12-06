@@ -46,3 +46,43 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", highlightCurrentNavLink);
   initReveal();
 });
+
+
+// Theme switcher: defaults to the Japanese night palette and remembers the choice.
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector(".theme-toggle");
+  if (!button) return;
+  let saved = null;
+  try { saved = localStorage.getItem("nathan-theme"); } catch (_) {}
+  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  const update = () => {
+    const light = root.dataset.theme === "light";
+    button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    button.setAttribute("aria-pressed", String(light));
+  };
+  update();
+  button.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("nathan-theme", root.dataset.theme); } catch (_) {}
+    update();
+  });
+})();
+
+// Keep the active section visible in the navigation while scrolling.
+(() => {
+  const links = [...document.querySelectorAll(".nav-link[href^='#']")];
+  const sections = links.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if (!("IntersectionObserver" in window) || !sections.length) return;
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    links.forEach(link => {
+      const active = link.getAttribute("href") === "#" + visible.target.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, {rootMargin:"-22% 0px -62% 0px",threshold:[0,.1,.25,.5]});
+  sections.forEach(section => observer.observe(section));
+})();
