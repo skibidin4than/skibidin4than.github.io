@@ -1353,6 +1353,7 @@ html[data-theme="light"] .hero-art-shade { background: linear-gradient(180deg, r
 .project-status { padding:3px 7px; border-radius:4px; font:9px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
 .project-status.live { border:1px solid rgba(104,201,165,.3); color:var(--live); background:rgba(104,201,165,.07); }
 .project-status.progress { border:1px solid rgba(215,123,145,.35); color:var(--accent-2); background:rgba(215,123,145,.07); }
+.project-status.private { border:1px solid rgba(141,141,147,.35); color:var(--muted); background:rgba(141,141,147,.07); }
 .project h3 { margin:18px 0 6px; color:var(--text); font-size:19px; font-weight:600; letter-spacing:-.025em; }
 .project h3 a:hover { color:var(--accent); }
 .project-description { margin:0 0 20px; color:var(--muted); font-size:13px; line-height:1.7; }
